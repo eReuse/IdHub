@@ -2,7 +2,11 @@
 
 ## Highlights
 
-TODO add manually
+- Feature: Ability to configure custom domains and paths for did identifiers
+- Feature: Added database backup support
+- Improved HTML and PDF credential presentation, including public HTML views and templates for all credential types
+- Improved compatibility with updated pyvckit functions
+- Improved reliability of automated demo deployments
 
 ## More details
 
