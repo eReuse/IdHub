@@ -31,6 +31,8 @@ class UserView(LoginRequiredMixin):
         'user_gdpr',
         'user_waiting',
         'encryption_key',
+        'admin_2fauth',
+        'confirm_send_2f',
     ]
 
     def dispatch(self, request, *args, **kwargs):
