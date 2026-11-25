@@ -407,11 +407,17 @@ class PeopleMembershipEditView(People, FormView):
     model = Membership
     success_url = reverse_lazy('idhub:admin_people_list')
 
-    def dispatch(self, request, *args, **kwargs):
+    def get(self, request, *args, **kwargs):
         self.pk = kwargs['pk']
-        self.user = get_object_or_404(User, pk=self.pk)
+        self.object = get_object_or_404(self.model, pk=self.pk)
+        self.user = self.object.user
+        return super().get(request, *args, **kwargs)
 
-        return super().dispatch(request, *args, **kwargs)
+    def post(self, request, *args, **kwargs):
+        self.pk = kwargs['pk']
+        self.object = get_object_or_404(self.model, pk=self.pk)
+        self.user = self.object.user
+        return super().post(request, *args, **kwargs)
 
     def get_form(self):
         form = super().get_form()
