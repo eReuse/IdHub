@@ -40,10 +40,11 @@ class UserView(LoginRequiredMixin):
             return self.handle_no_permission()
 
         if getattr(settings, 'ENABLE_DOMAIN_CHECKER', False):
+            domain_name = getattr(settings, 'DOMAIN', request.get_host())
             err_txt = "User domain is {} which does not match server domain {}".format(
-                request.get_host(), settings.domain
+                request.get_host(), domain_name
             )
-            assert request.get_host() == settings.domain, err_txt
+            assert request.get_host() == domain_name, err_txt
 
         self.admin_validated = cache.get("KEY_DIDS")
 
