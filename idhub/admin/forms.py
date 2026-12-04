@@ -250,8 +250,8 @@ class ImportSchemaForm(forms.Form):
 
 
 class ImportSchemaUrlForm(forms.Form):
-    schema_url = forms.URLField(label=_("Schema URL reference"))
-    context_url = forms.URLField(label=_("Context URL reference"), required=False)
+    schema_url = forms.URLField(label=_("Schema URL reference"), assume_scheme='https')
+    context_url = forms.URLField(label=_("Context URL reference"), required=False, assume_scheme='https')
 
     def clean(self):
         cleaned_data = super().clean()
@@ -803,6 +803,7 @@ class UNTPCredentialImportForm(forms.Form):
     )
     service_endpoint = forms.URLField(
         label=_("Service Endpoint"),
+        assume_scheme='https',
         required=False,
         help_text=_("Enter a valid URI for the DPP service endpoint (optional).")
     )

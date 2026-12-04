@@ -1,6 +1,7 @@
 from django.urls import reverse
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
+from django.utils.safestring import mark_safe
 import django_tables2 as tables
 
 from idhub.models import (
@@ -31,7 +32,7 @@ class ButtonColumn(tables.Column):
     empty_values = ()
 
     def render(self):
-        return format_html('<i class="bi bi-eye"></i>')
+        return mark_safe('<i class="bi bi-eye"></i>')
 
 
 class ButtonDeleteColumn(tables.Column):

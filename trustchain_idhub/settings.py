@@ -249,7 +249,6 @@ LANGUAGES = (
     ('es', gettext('Spanish')),
 )
 USE_I18N = True
-USE_L10N = True
 
 AUTH_USER_MODEL = 'idhub_auth.User'
 
