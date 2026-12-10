@@ -1,8 +1,8 @@
+import json
 from typing import Any, Dict, List, Optional
 
 from ninja import Schema
-from pydantic import Field, HttpUrl
-
+from pydantic import Field, HttpUrl, field_validator
 
 class BaseIssuePayload(Schema):
     """
@@ -106,6 +106,13 @@ class SignedCredentialResponse(Schema):
         ...,
         description="The finalized, cryptographically signed Verifiable Credential (VC)."
     )
+
+    @field_validator("credential", mode="before")
+    @classmethod
+    def parse_credential_json(cls, v: Any) -> Any:
+        if isinstance(v, str):
+            return json.loads(v)
+        return v
 
 
 class ErrorResponse(Schema):
