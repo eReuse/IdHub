@@ -143,7 +143,7 @@ class DatabaseTokenAuthTest(ApiTestCase):
     def test_the_scheme_has_to_be_bearer(self):
         response = self.client.get(
             SCHEMAS_PATH,
-            HTTP_AUTHORIZATION='Token {}'.format(self.token.token),
+            headers={"authorization": 'Token {}'.format(self.token.token)}
         )
 
         self.assertEqual(response.status_code, 401)
